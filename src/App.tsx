@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { TracingBeam } from '@/components/ui/tracing-beam';
 import { BorderBeam } from '@/components/ui/border-beam';
 import { TypewriterEffectSmooth } from '@/components/ui/typewriter-effect';
@@ -7,7 +7,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ShieldAlert, Activity, MessageSquare, SlidersHorizontal, Settings, FileText, CheckCircle2, Siren, AlertTriangle, VolumeX, ArrowRight, ArrowLeft, BrainCircuit, Target, Shield, Fingerprint } from 'lucide-react';
+import { ShieldAlert, Activity, MessageSquare, SlidersHorizontal, Settings, CheckCircle2, Siren, AlertTriangle, VolumeX, ArrowLeft, ArrowRight, Target } from 'lucide-react';
 import { infer, inputVariables, outputVariable } from '@/lib/fuzzy';
 import { calculateIntensity } from '@/lib/preprocessing';
 import { parseGameState } from '@/lib/gamestate';
@@ -43,7 +43,7 @@ export default function App() {
 
   // Results State
   const [result, setResult] = useState<any>(null);
-  const [logs, setLogs] = useState<any[]>([]);
+  const [, setLogs] = useState<any[]>([]);
 
   useEffect(() => {
     runManualAnalysis();
@@ -396,7 +396,7 @@ export default function App() {
                           <span>{v.label} <span className="font-mono text-zinc-300">({result.inputs[v.key].toFixed(1)})</span></span>
                         </div>
                         <div className="flex gap-1 h-3 rounded-sm overflow-hidden bg-zinc-800">
-                          {Object.entries(result.fuzzified[v.key]).map(([setName, val]) => (
+                          {Object.entries(result.fuzzified[v.key] as Record<string, number>).map(([setName, val]) => (
                             val > 0 && (
                               <div 
                                 key={setName} 
@@ -411,11 +411,11 @@ export default function App() {
                           ))}
                         </div>
                         <div className="flex justify-between text-[10px] text-zinc-500">
-                           {Object.entries(result.fuzzified[v.key])
-                             .filter(([_, val]) => (val as number) > 0)
+                           {Object.entries(result.fuzzified[v.key] as Record<string, number>)
+                             .filter(([_, val]) => val > 0)
                              .map(([setName, val]) => (
                                <span key={setName} style={{color: inputVariables[v.key].setColors[setName]}}>
-                                 {setName} {(val as number).toFixed(2)}
+                                 {setName} {val.toFixed(2)}
                                </span>
                              ))
                            }
